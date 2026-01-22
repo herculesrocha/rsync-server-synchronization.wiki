@@ -1,6 +1,6 @@
 ## 1️⃣ Visão Geral
 
-Este runbook descreve o processo de sincronização de arquivos entre dois servidores FreeBSD, utilizando rsync daemon, com:
+Este runbook descreve o processo de sincronização de arquivos entre dois servidores FreeBSD, utilizando rsync com:
 - Separação clara entre Server Principal (Origem) e Server Secundário (Destino)
 - Backup automático de arquivos deletados
 - Compactação dos backups
