@@ -1,4 +1,4 @@
-# 1️⃣ Visão Geral
+## 1️⃣ Visão Geral
 
 Este runbook descreve o processo de sincronização de arquivos entre dois servidores FreeBSD, utilizando rsync daemon, com:
 - Separação clara entre Server Principal (Origem) e Server Secundário (Destino)
@@ -11,8 +11,8 @@ Este runbook descreve o processo de sincronização de arquivos entre dois servi
 - Troubleshooting dos erros mais comuns
 O modelo aqui documentado é testado em produção e segue boas práticas operacionais.
 
-# 2️⃣ Arquitetura
-## Definições
+## 2️⃣ Arquitetura
+### Definições
 
 - Server Principal
 Servidor que possui os dados originais e disponibiliza os arquivos via rsync daemon.
