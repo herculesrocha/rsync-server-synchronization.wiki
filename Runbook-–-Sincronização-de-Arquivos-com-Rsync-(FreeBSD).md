@@ -42,4 +42,58 @@ Executar em ambos os servidores
 cd /usr/ports/net/rsync/ && make BATCH=yes DISABLE_VULNERABILITIES=yes FORCE_PKG_REGISTER=yes install
 ```
 ## 4️⃣ Configuração do Rsync Daemon – Server Principal
-### vi /usr/local/etc/rsync/rsyncd.conf
+### Habilitar rsyncd no boot
+```sh
+vi /etc/rc.conf
+```
+adicionar:
+```conf
+rsyncd_enable="YES"
+```
+### Configurar rsyncd.conf
+```sh
+vi /usr/local/etc/rsync/rsyncd.conf
+```
+Conteúdo:
+```ini
+max connections = 2
+log file = /var/log/rsync.log
+timeout = 300
+
+## Path que deve ser sincronizado
+[www]
+comment = Diretorios de Dominios
+path = /usr/local/www/intranet.dominio.com.br/www
+read only = yes
+list = yes
+uid = root
+gid = nobody
+hosts allow = IPDOHOST
+```
+🔒 hosts allow limita quais IPs podem acessar o módulo.
+
+Reiniciar serviço
+```sh
+/usr/local/etc/rc.d/rsyncd restart
+```
+Validar porta
+```sh
+sockstat -4 -l | grep rsync
+```
+## 5️⃣ Configuração – Server Secundário
+Habilitar rsyncd
+```sh
+vi /etc/rc.conf
+```
+Adicionar:
+```conf
+rsyncd_enable="YES"
+```
+## 6️⃣ Script de Sincronização – Server Secundário
+Criar script
+```sh
+vi /usr/local/rsync.sh
+```
+Conteúdo do Script (Comentado e auditável)
+
+[rsync.sh](/rsync-server-synchronization/scripts/rsync.sh)
