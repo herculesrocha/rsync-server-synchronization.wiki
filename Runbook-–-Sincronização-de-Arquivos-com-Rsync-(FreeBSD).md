@@ -114,3 +114,40 @@ vi /etc/crontab
 00 * * * * root /bin/sh /usr/local/rsync.sh
 ```
 ### 8️⃣ Monitoramento (Zabbix)
+UserParameter – Rsync
+```conf
+UserParameter=rsync.status,find /usr/local/www/intranet.telecall.com/logs -type f -mmin -60 | xargs tail -1 | grep total | wc -l
+```
+### O que é monitorado
+- Execução recente do rsync
+- Presença de estatísticas no log
+- Falha se retorno = 0
+Reiniciar agente Zabbix:
+```sh
+service zabbix_agentd restart
+```
+## 9️⃣ Restore de Arquivos
+Restaurar arquivo específico
+```sh
+cp /usr/local/www/intranet.dominio.com.br/delete/arquivo.txt /usr/local/www/intranet.dominio.com.br/www/
+```
+
+Restaurar backup compactado
+```sh
+tar -jxvf del-www-20260121-0200.tar.bz2 -C /
+```
+
+## 🔟 Troubleshooting
+### Erro: `Undefined symbol "locale_charset"`
+Um erro comum já encontrado em produção, a causa: rsync compilado contra bibliotecas incompatíveis
+
+Essa correção deve ser analisada para o seu abiente, pode ser que um simples install da libconv já faça o upgrade das dependências nenessárias:
+```sh
+pkg upgrade
+pkg reinstall rsync gettext-runtime libiconv
+```
+### Testes úteis
+```sh
+rsync --dry-run -av HOST::www /tmp/teste
+tail -f /var/log/rsync.log
+```
