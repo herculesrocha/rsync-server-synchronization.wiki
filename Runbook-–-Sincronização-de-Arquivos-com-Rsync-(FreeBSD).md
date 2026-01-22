@@ -96,5 +96,5 @@ vi /usr/local/rsync.sh
 ```
 Conteúdo do Script (Comentado e auditável)
 
-[Leia o arquivo README](../../blob/main/scripts/rsync.sh)
+[Leia o arquivo README](../../rsync-server-synchronization/blob/main/scripts/rsync.sh)
 [rsync.sh](https://github.com/herculesrocha/rsync-server-synchronization/wiki/rsync-server-synchronization/scripts/rsync.sh)
