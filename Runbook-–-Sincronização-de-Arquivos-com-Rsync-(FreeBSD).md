@@ -94,7 +94,23 @@ Criar script
 ```sh
 vi /usr/local/rsync.sh
 ```
-Conteúdo do Script (Comentado e auditável)
+### Conteúdo do Script (Comentado e auditável)
+- [rsync.sh](../../rsync-server-synchronization/blob/main/scripts/rsync.sh)
 
-[Leia o arquivo README](../../rsync-server-synchronization/blob/main/scripts/rsync.sh)
-[rsync.sh](https://github.com/herculesrocha/rsync-server-synchronization/wiki/rsync-server-synchronization/scripts/rsync.sh)
+### Permissões
+```sh
+chmod +x /usr/local/rsync.sh
+```
+## 7️⃣ Agendamento (Cron)
+Editar crontab do sistema
+```sh
+vi /etc/crontab
+```
+### Exemplo de agendamento (execução a cada hora)
+```cron
+# Sistema SeuSistemas
+# Minuto Hora Dia Mes DiaSemana Usuario Comando
+# Rsync
+00 * * * * root /bin/sh /usr/local/rsync.sh
+```
+### 8️⃣ Monitoramento (Zabbix)
