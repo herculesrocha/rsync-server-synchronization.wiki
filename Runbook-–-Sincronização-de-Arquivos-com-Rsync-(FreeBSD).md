@@ -96,4 +96,4 @@ vi /usr/local/rsync.sh
 ```
 Conteúdo do Script (Comentado e auditável)
 
-[rsync.sh](/rsync-server-synchronization/scripts/rsync.sh)
+[rsync.sh](./rsync-server-synchronization/scripts/rsync.sh)
